@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Lista 1 – Notação Científica</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f6f7fb;
+      padding: 20px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .header img {
+      height: 50px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .progress-box {
+      background: #fff;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #e0e0e0;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #6c5ce7;
+      transition: 0.3s;
+    }
+
+    .acoes {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .acoes button,
+    .acoes select {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .questao {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .topo-questao {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .numero {
+      font-weight: bold;
+    }
+
+    .dificuldade {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #fff;
+  background-color: #2ecc71;
+}
+
+.dificuldade.medio {
+  background-color: #f39c12; /* tom de laranja */
+  color: #fff;
+}
+
+
+    }
+
+    .fonte {
+      font-size: 12px;
+      color: #555;
+      margin: 6px 0 12px 0;
+    }
+
+    .alternativas label {
+      display: block;
+      background: #f1f3f8;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .alternativas label:hover {
+      background-color: #dfe6e9;
+    }
+
+    #lista-questoes {
+      max-width: 600px;
+      margin-bottom: 20px;
+      background: #fff;
+      padding: 12px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      display: none;
+    }
+
+    #lista-questoes button.quest-link {
+      margin: 3px 6px 3px 0;
+      padding: 6px 11px;
+      background: #6c5ce7;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    #lista-questoes button.quest-link:hover {
+      background: #4637a3;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+
+  <button onclick="window.location.href='https://sites.google.com/view/listasdequestes/listas-de-matem%C3%A1tica';"
+    style="margin-bottom: 20px; padding: 8px 16px; font-size: 14px; cursor: pointer;">Voltar</button>
+
+  <button id="btn-todas-questoes"
+    style="background:#6c5ce7; color:#fff; border:none; padding:8px 16px; font-size:14px; cursor:pointer; margin-bottom:20px; margin-left:10px;">
+    Ver todas as questões
+  </button>
+
+  <div id="lista-questoes" aria-label="Lista de Questões com atalhos">
+    <!-- Botões serão inseridos pelo script -->
+  </div>
+
+  <div class="header">
+    <img src="https://uploads.onecompiler.io/447rx8g86/447v3gtve/Logomarca.png" alt="GB Cursos" />
+    <h1>Lista 1 – Notação Científica</h1>
+  </div>
+
+  <div class="progress-box">
+    <strong>Progresso:</strong> <span id="contador">0</span>/42 concluídas
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+  </div>
+
+  <!-- Questão 1 -->
+  <div class="questao" id="questao-1" data-id="1" style="display:none;">
+    <div class="topo-questao">
+      <span class="numero">Questão 1</span>
+      <span class="dificuldade" title="Dificuldade: Fácil">Fácil</span>
+    </div>
+
+    <p>
+      A volemia (V) de um indivíduo é a quantidade total de sangue em seu sistema circulatório (coração, artérias, veias e capilares). Ela é útil quando se pretende estimar o número total (N) de hemácias de uma pessoa, a qual é obtida multiplicando-se a volemia (V) pela concentração (C) de hemácias no sangue, isto é, N = V × C. Num adulto normal essa concentração é de 5 200 000 hemácias por mL de sangue, conduzindo a grandes valores de N. Uma maneira adequada de informar essas grandes quantidades é utilizar a notação científica, que consiste em expressar N na forma N = Q × 10ⁿ, sendo 1 ≤ Q < 10 e n um número inteiro. Considere um adulto normal, com volemia de 5 000 mL.
+    </p>
+    <p>Qual a quantidade total de hemácias desse adulto, em notação científica?</p>
+
+    <div class="alternativas">
+      <label><input type="radio" name="q1" value="A"> a) 2,6 × 10⁻¹⁰</label>
+      <label><input type="radio" name="q1" value="B"> b) 2,6 × 10⁻⁹</label>
+      <label><input type="radio" name="q1" value="C"> c) 2,6 × 10⁹</label>
+      <label><input type="radio" name="q1" value="D"> d) 2,6 × 10¹⁰</label>
+      <label><input type="radio" name="q1" value="E"> e) 2,6 × 10¹¹</label>
+    </div>
+
+    <div class="acoes">
+      <button onclick="concluir(1)">Concluí</button>
+      <button onclick="proximaQuestao(1)">Próxima questão</button>
+      <button onclick="questaoAnterior(1)">Questão anterior</button>
+      <button onclick="refazerQuestao(1)">Refazer</button>
+    </div>
+  </div>
+  
+  <!-- Questão 2 -->
+<div class="questao" id="questao-2" data-id="2" style="display:none;">
+  <div class="topo-questao">
+    <span class="numero">Questão 2</span>
+    <span class="dificuldade medio" title="Dificuldade: Médio">Médio</span>
+  </div>
+
+  <p>
+    A estrela mais próxima da Terra é o Sol, sendo que a luz que dele sai, à velocidade de 300.000 km/s, gasta 8 minutos para chegar até nós. Próxima Centauri é a segunda estrela mais próxima a nós, sendo que a luz que vemos dela hoje partiu de lá há, aproximadamente, 4 anos. Se estas distâncias fossem expressas em metros, teríamos números muitos grandes e nem sempre de uso prático; por isso, muitas vezes é preferível se referir às suas ordens de grandeza. As distâncias de nós até o Sol e até Próxima Centauri, em metros, possuem, respectivamente, as seguintes ordens de grandeza:
+  </p>
+
+  <div class="alternativas">
+    <label><input type="radio" name="q2" value="A"> A) 10⁸ e 10¹³</label>
+    <label><input type="radio" name="q2" value="B"> B) 10¹¹ e 10¹⁶</label>
+    <label><input type="radio" name="q2" value="C"> C) 10² e 10⁸</label>
+    <label><input type="radio" name="q2" value="D"> D) 10⁹ e 10¹¹</label>
+  </div>
+
+  <div class="acoes">
+    <button onclick="concluir(2)">Concluí</button>
+    <button onclick="proximaQuestao(2)">Próxima questão</button>
+    <button onclick="questaoAnterior(2)">Questão anterior</button>
+    <button onclick="refazerQuestao(2)">Refazer</button>
+  </div>
+</div>
+
+  
+  <!-- Questão 3 -->
+<div class="questao" id="questao-3" data-id="3" style="display:none;">
+  <div class="topo-questao">
+    <span class="numero">Questão 3</span>
+    <span class="dificuldade" title="Dificuldade: Fácil">Fácil</span>
+  </div>
+
+  <p>
+    A Agência Espacial Norte Americana (NASA) informou que o asteroide YU 55 cruzou o espaço entre a Terra e a Lua no mês de novembro de 2011. A ilustração a seguir sugere que o asteroide percorreu sua trajetória no mesmo plano que contém a órbita descrita pela Lua em torno da Terra. Na figura, está indicada a proximidade do asteroide em relação à Terra, ou seja, a menor distância que ele passou da superfície terrestre.
+  </p>
+
+  <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1767707885/image-112.png_ucxpod.webp" alt="Trajetória do asteroide YU 55" style="max-width: 100%; height: auto; margin-bottom: 15px;">
+
+  <p>
+    Com base nessas informações, a menor distância que o asteroide YU 55 passou da superfície da Terra é igual a
+  </p>
+
+  <div class="alternativas">
+    <label><input type="radio" name="q3" value="A"> A) 3,25 × 10² km.</label>
+    <label><input type="radio" name="q3" value="B"> B) 3,25 × 10³ km.</label>
+    <label><input type="radio" name="q3" value="C"> C) 3,25 × 10⁴ km.</label>
+    <label><input type="radio" name="q3" value="D"> D) 3,25 × 10⁵ km.</label>
+    <label><input type="radio" name="q3" value="E"> E) 3,25 × 10⁶ km.</label>
+  </div>
+
+  <div class="acoes">
+    <button onclick="concluir(3)">Concluí</button>
+    <button onclick="proximaQuestao(3)">Próxima questão</button>
+    <button onclick="questaoAnterior(3)">Questão anterior</button>
+    <button onclick="refazerQuestao(3)">Refazer</button>
+  </div>
+</div>
+
+<!-- Questão 4 -->
+<div class="questao" id="questao-4" data-id="4" style="display:none;">
+  <div class="topo-questao">
+    <span class="numero">Questão 4</span>
+    <span class="dificuldade" title="Dificuldade: Fácil">Fácil</span>
+  </div>
+
+  <p>
+    Pesquisas indicam que o número de bactérias X é duplicado a cada quarto de hora. Um aluno resolveu fazer uma observação para verificar a veracidade dessa afirmação. Ele usou uma população inicial de 105 bactérias X e encerrou a observação ao final de uma hora. 
+
+Suponha que a observação do aluno tenha confirmado que o número de bactérias X se duplica a cada quarto de hora. 
+
+Após uma hora do início do período de observação desse aluno, o número de bactérias X foi de 
+  </p>
+
+  <div class="alternativas">
+    <label><input type="radio" name="q4" value="A"> A) 2⁻² · 10⁵</label>
+    <label><input type="radio" name="q4" value="B"> B) 2⁻¹ · 10⁵</label>
+    <label><input type="radio" name="q4" value="C"> C) 2² · 10⁵</label>
+    <label><input type="radio" name="q4" value="D"> D) 2³ · 10⁵</label>
+    <label><input type="radio" name="q4" value="E"> E) 2⁴ · 10⁵</label>
+  </div>
+
+  <div class="acoes">
+    <button onclick="concluir(4)">Concluí</button>
+    <button onclick="proximaQuestao(4)">Próxima questão</button>
+    <button onclick="questaoAnterior(4)">Questão anterior</button>
+    <button onclick="refazerQuestao(4)">Refazer</button>
+  </div>
+</div>
+
+<!-- Questão 5 -->
+<div class="questao" id="questao-5" data-id="5" style="display:none;">
+  <div class="topo-questao">
+    <span class="numero">Questão 5</span>
+    <span class="dificuldade" title="Dificuldade: Fácil">Fácil</span>
+  </div>
+
+  <p>A gripe é uma infecção respiratória aguda de curta duração causada pelo vírus influenza. Ao entrar no nosso organismo pelo nariz. esse vírus multiplica-se. disseminando-se para a garganta e demais partes das vias respiratórias, incluindo os pulmões. O vírus influenza é uma partícula esférica que tem um diâmetro interno de 0,00011 mm.</p>
+  
+  <p>Disponível em: www .gripenct.pt. Acesso em: 2 nov. 2013 (adaprado).</p>
+  
+  <p>Em notação científica, o diâmetro interno do vírus influenza, em mm. é</p>
+
+  <div class="alternativas">
+    <label><input type="radio" name="q5" value="A">A) 1,1 x 10⁻¹</label>
+    <label><input type="radio" name="q5" value="B">B) 1,1 x 10⁻²</label>
+    <label><input type="radio" name="q5" value="C">C) 1,1 x 10⁻³</label>
+    <label><input type="radio" name="q5" value="D">D) 1,1 x 10⁻⁴</label>
+    <label><input type="radio" name="q5" value="E">E) 1,1 x 10⁻⁵</label>
+  </div>
+
+  <div class="acoes">
+    <button onclick="concluir(5)">Concluí</button>
+    <button onclick="proximaQuestao(5)">Próxima questão</button>
+    <button onclick="questaoAnterior(5)">Questão anterior</button>
+    <button onclick="refazerQuestao(5)">Refazer</button>
+  </div>
+</div>
+
+<!-- Questão 6 -->
+<div class="questao" id="questao-6" data-id="6" style="display:none;">
+  <div class="topo-questao">
+    <span class="numero">Questão 6</span>
+    <span class="dificuldade" title="Dificuldade: Fácil">Fácil</span>
+  </div>
+
+  <p>
+    As exportações de soja do Brasil totalizaram 4,129 milhões de toneladas no mês de julho de 2012, e registraram um aumento em relação ao mês de julho de 2011, embora tenha havido uma baixa em relação ao mês de maio de 2012.
+    Disponível em: www.noticiasagricolas.com.br. Acesso em: 2 ago. 2012.
+    A quantidade, em quilogramas, de soja exportada pelo Brasil no mês de julho de 2012 foi de
+  </p>
+
+  <div class="alternativas">
+    <label><input type="radio" name="q6" value="A"> A) 4,129 × 10³</label>
+    <label><input type="radio" name="q6" value="B"> B) 4,129 × 10⁶</label>
+    <label><input type="radio" name="q6" value="C"> C) 4,129 × 10⁹</label>
+    <label><input type="radio" name="q6" value="D"> D) 4,129 × 10¹²</label>
+    <label><input type="radio" name="q6" value="E"> E) 4,129 × 10¹⁵</label>
+  </div>
+
+  <div class="acoes">
+    <button onclick="concluir(6)">Concluí</button>
+    <button onclick="proximaQuestao(6)">Próxima questão</button>
+    <button onclick="questaoAnterior(6)">Questão anterior</button>
+    <button onclick="refazerQuestao(6)">Refazer</button>
+  </div>
+</div>
+
+<!-- Questão 7 -->
+<div class="questao" id="questao-7" data-id="7" style="display:none;">
+  <div class="topo-questao">
+    <span class="numero">Questão 7</span>
+    <span class="dificuldade" title="Dificuldade: Fácil">Fácil</span>
+  </div>
+
+  <p>
+   Uma das principais provas de velocidade do atletismo é a prova dos 400 metros rasos. No Campeonato Mundial de Sevilha, em 1999, o atleta Michael Johnson venceu essa prova, com a marca de 43,18 segundos. Esse tempo, em segundo, escrito em notação científica é
+  </p>
+
+  <div class="alternativas">
+    <label><input type="radio" name="q7" value="A"> A) 0,4318 × 10²</label>
+    <label><input type="radio" name="q7" value="B"> B) 4,318 × 10¹</label>
+    <label><input type="radio" name="q7" value="C"> C) 43,18 × 10⁰</label>
+    <label><input type="radio" name="q7" value="D"> D) 431,8 × 10⁻¹</label>
+    <label><input type="radio" name="q7" value="E"> E) 4318 × 10⁻²</label>
+  </div>
+
+  <div class="acoes">
+    <button onclick="concluir(7)">Concluí</button>
+    <button onclick="proximaQuestao(7)">Próxima questão</button>
+    <button onclick="questaoAnterior(7)">Questão anterior</button>
+    <button onclick="refazerQuestao(7)">Refazer</button>
+  </div>
+</div>
+
+<!-- Questão 8 -->
+<div class="questao" id="questao-8" data-id="8" style="display:none;">
+  <div class="topo-questao">
+    <span class="numero">Questão 8</span>
+    <span class="dificuldade" title="Dificuldade: Fácil">Fácil</span>
+  </div>
+
+  <p>
+    Ao escutar a notícia de que um filme recém-lançado arrecadou, no primeiro mês de lançamento, R$ 1,35 bilhão em bilheteria, um estudante escreveu corretamente o número que representa essa quantia, com todos os seus algarismos. O número escrito pelo estudante foi
+  </p>
+
+  <div class="alternativas">
+    <label><input type="radio" name="q8" value="A"> A) 135 000,00.</label>
+    <label><input type="radio" name="q8" value="B"> B) 1 350 000,00.</label>
+    <label><input type="radio" name="q8" value="C"> C) 13 500 000,00.</label>
+    <label><input type="radio" name="q8" value="D"> D) 135 000 000,00.</label>
+    <label><input type="radio" name="q8" value="E"> E) 1 350 000 000,00.</label>
+  </div>
+
+  <div class="acoes">
+    <button onclick="concluir(8)">Concluí</button>
+    <button onclick="proximaQuestao(8)">Próxima questão</button>
+    <button onclick="questaoAnterior(8)">Questão anterior</button>
+    <button onclick="refazerQuestao(8)">Refazer</button>
+  </div>
+</div>
+
+<!-- Questão 9 -->
+<div class="questao" id="questao-9" data-id="9" style="display:none;">
+  <div class="topo-questao">
+    <span class="numero">Questão 9</span>
+    <span class="dificuldade" title="Dificuldade: Fácil">Fácil</span>
+  </div>
+  
+  <p> As hemácias são células sanguíneas responsáveis pelo transporte de uma substância chamada hemoglobina, a qual tem a função de levar oxigênio dos pulmões para os tecidos. Hemácias normais têm diâmetro médio de 7,8 x 10 -6 metros.</p>
+  
+  <p>GUYTON, A. C.; HALL, J. E. Tratado de fisiologia médica. Rio de Janeiro: Elsevier, 2006 (adaptado).</p>
+  
+  <p>O diâmetro médio dessas hemácias, em metros, é representado pela razão 78/d , em que d é igual a</p>
+  
+<div class="alternativas">
+    <label><input type="radio" name="q9" value="A"> A) 10 000.</label>
+    <label><input type="radio" name="q9" value="B"> B) 100 000.</label>
+    <label><input type="radio" name="q9" value="C"> C) 1 000 000.</label>
+    <label><input type="radio" name="q9" value="D"> D) 10 000 000.</label>
+    <label><input type="radio" name="q9" value="E"> E) 100 000 000.</label>
+  </div>
+
+  <div class="acoes">
+    <button onclick="concluir(9)">Concluí</button>
+    <button onclick="proximaQuestao(9)">Próxima questão</button>
+    <button onclick="questaoAnterior(9)">Questão anterior</button>
+    <button onclick="refazerQuestao(9)">Refazer</button>
+  </div>
+</div>
+
+<!-- Questão 10 -->
+<div class="questao" id="questao-10" data-id="10" style="display:none;">
+  <div class="topo-questao">
+    <span class="numero">Questão 10</span>
+    <span class="dificuldade" title="Dificuldade: Fácil">Fácil</span>
+  </div>
+
+  <p>
+   Usando um computador construído com peças avulsas, o japonês Shigeru Kondo calculou o valor da constante matemática π com precisão de 5 trilhões de dígitos. Com isso, foi quebrado o recorde anterior, de dois trilhões de dígitos, estabelecido pelo francês Fabrice Bellard. A quantidade de zeros que segue o algarismo 5 na representação do número de dígitos de π calculado pelo japonês é
+  </p>
+ 
+
+  <div class="alternativas">
+    <label><input type="radio" name="q10" value="A"> A) 3</label>
+    <label><input type="radio" name="q10" value="B"> B) 6</label>
+    <label><input type="radio" name="q10" value="C"> C) 9</label>
+    <label><input type="radio" name="q10" value="D"> D) 12</label>
+    <label><input type="radio" name="q10" value="E"> E) 15</label>
+  </div>
+
+  <div class="acoes">
+    <button onclick="concluir(10)">Concluí</button>
+    <button onclick="proximaQuestao(10)">Próxima questão</button>
+    <button onclick="questaoAnterior(10)">Questão anterior</button>
+    <button onclick="refazerQuestao(10)">Refazer</button>
+  </div>
+</div>
+
+<!-- Questão 11 -->
+<div class="questao" id="questao-11" data-id="11" style="display:none;">
+  <div class="topo-questao">
+    <span class="numero">Questão 11</span>
+    <span class="dificuldade" title="Dificuldade: Fácil">Fácil</span>
+  </div>
+
+  <p>
+   Medir distâncias sempre foi uma necessidade da humanidade. Ao longo do tempo fez-se necessária a criação de unidades de medidas que pudessem representar tais distâncias, como, por exemplo, o metro. Uma unidade de comprimento pouco conhecida é a Unidade Astronômica (UA), utilizada para descrever, por exemplo, distâncias entre corpos celestes. Por definição, 1UA equivale à distância entre a Terra e o Sol, que em notação científica é dada por 1,496 x 10² milhões de quilômetros. Na mesma forma de representação, 1 UA, em metro, equivale a
+  </p>
+
+  <div class="alternativas">
+    <label><input type="radio" name="q11" value="A"> A) 1,496 × 10⁵ m</label>
+    <label><input type="radio" name="q11" value="B"> B) 1,496 × 10⁶ m</label>
+    <label><input type="radio" name="q11" value="C"> C) 1,496 × 10⁸ m</label>
+    <label><input type="radio" name="q11" value="D"> D) 1,496 × 10¹⁰ m</label>
+    <label><input type="radio" name="q11" value="E"> E) 1,496 × 10¹¹ m</label>
+  </div>
+
+  <div class="acoes">
+    <button onclick="concluir(11)">Concluí</button>
+    <button onclick="proximaQuestao(11)">Próxima questão</button>
+    <button onclick="questaoAnterior(11)">Questão anterior</button>
+    <button onclick="refazerQuestao(11)">Refazer</button>
+  </div>
+</div>
+
+<!-- Questão 12 -->
+<div class="questao" id="questao-12" data-id="12" style="display:none; position: relative;">
+  <div class="banca" style="
+    position: absolute; top: 16px; right: 20px;
+    font-weight: bold; color: #6c5ce7;
+    font-size: 13px;
+  ">
+    IFRN 2023 
+  </div>
+
+  <div class="topo-questao" style="margin-top: 24px;">
+    <span class="numero">Questão 12</span>
+    <span class="dificuldade" title="Dificuldade: Fácil">Fácil</span>
+  </div>
+
+  <p>
+    Em 2020, o número de estudantes em universidades federais era de 1,1 milhão. Considerando que a reserva de 50% das vagas para negros (pretos ou pardos) foi integralmente aplicada, o total de estudantes negros em universidades federais no ano de 2020, em notação científica, era
+  </p>
+
+  <div class="alternativas">
+    <label><input type="radio" name="q12" value="A"> A) 5,5 ⋅ 10⁶</label>
+    <label><input type="radio" name="q12" value="B"> B) 5,5 ⋅ 10⁴</label>
+    <label><input type="radio" name="q12" value="C"> C) 5,5 ⋅ 10⁵</label>
+    <label><input type="radio" name="q12" value="D"> D) 5,5 ⋅ 10⁷</label>
+  </div>
+
+  <div class="acoes">
+    <button onclick="concluir(12)">Concluí</button>
+    <button onclick="proximaQuestao(12)">Próxima questão</button>
+    <button onclick="questaoAnterior(12)">Questão anterior</button>
+    <button onclick="refazerQuestao(12)">Refazer</button>
+  </div>
+</div>
+
+<!-- Questão 13 -->
+<div class="questao" id="questao-13" data-id="13" style="display:none;">
+  <div class="topo-questao">
+    <span class="numero">Questão 13</span>
+    <span class="dificuldade medio" title="Dificuldade: Médio">Médio</span>
+  </div>
+
+  <p>
+    O nanofio é um feixe de metais semicondutores usualmente utilizado na fabricação de fibra óptica. A imagem ilustra, sem escala, as representações das medidas dos diâmetros de um nanofio e de um fio de cabelo, possibilitando comparar suas espessuras e constatar o avanço das novas tecnologias.
+  </p>
+
+  <!-- Imagem para a questão -->
+  <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1767729019/lmente-utilizado-na-fabricacao-de-fibra-optica_vedc0y.webp" alt="Diâmetros nanofio e fio de cabelo" style="max-width: 100%; height: auto; margin: 15px 0;">
+
+  <p>
+    O número que expressa a razão existente entre o comprimento do diâmetro de um fio de cabelo e o de um nanofio é
+  </p>
+
+  <div class="alternativas">
+    <label><input type="radio" name="q13" value="A"> A) 6 x 10⁻¹⁴</label>
+    <label><input type="radio" name="q13" value="B"> B) 6 x 10⁻⁵/9</label>
+    <label><input type="radio" name="q13" value="C"> C) 6 x 10⁵/9</label>
+    <label><input type="radio" name="q13" value="D"> D) 6 x 10⁴</label>
+    <label><input type="radio" name="q13" value="E"> E) 6 x 10⁴⁵</label>
+  </div>
+
+  <div class="acoes">
+    <button onclick="concluir(13)">Concluí</button>
+    <button onclick="proximaQuestao(13)">Próxima questão</button>
+    <button onclick="questaoAnterior(13)">Questão anterior</button>
+    <button onclick="refazerQuestao(13)">Refazer</button>
+  </div>
+</div>
+
+<!-- Questão 14 -->
+<div class="questao" id="questao-14" data-id="14" style="display:none;">
+  <div class="topo-questao">
+    <span class="numero">Questão 14</span>
+    <span class="dificuldade medio" title="Dificuldade: Médio">Médio</span>
+  </div>
+
+  <p>
+    Uma nova terra <br> 
+    A descoberta de um planeta semelhante ao nosso, o GL581c, apelidado pelos astrônomos de "Superterra", representa um salto espetacular da ciência na busca pela vida extraterrestre. Entre os mais de 200 planetas já encontrados fora do sistema solar, ele é o primeiro que apresenta condições para o surgimento de vida, pelo menos na forma como a conhecemos. (Veja, 02.05.2007)
+  </p>
+
+  <!-- Imagem para a questão -->
+  <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1767729179/UFABC-2008-CG-q28_kfqwta.jpg" alt="Planeta GL581c e estrela GLIESE 581" style="max-width: 100%; height: auto; margin: 15px 0;">
+
+  <p>
+    O astro que ilumina e aquece o GL581c é uma estrela anã vermelha, a GLIESE 581. Ela tem 1/3 da massa do Sol. Adotando a massa do Sol como 1,98×10³⁰ kg, a massa de GLIESE 581, em toneladas, é igual a 6,6 multiplicado por
+  </p>
+
+  <div class="alternativas">
+    <label><input type="radio" name="q14" value="A"> A) 10⁹</label>
+    <label><input type="radio" name="q14" value="B"> B) 10¹⁰</label>
+    <label><input type="radio" name="q14" value="C"> C) 10¹²</label>
+    <label><input type="radio" name="q14" value="D"> D) 10²⁶</label>
+    <label><input type="radio" name="q14" value="E"> E) 10²⁷</label>
+  </div>
+
+  <div class="acoes">
+    <button onclick="concluir(14)">Concluí</button>
+    <button onclick="proximaQuestao(14)">Próxima questão</button>
+    <button onclick="questaoAnterior(14)">Questão anterior</button>
+    <button onclick="refazerQuestao(14)">Refazer</button>
+  </div>
+</div>
+
+<!-- Questão 15 -->
+<div class="questao" id="questao-15" data-id="15" style="display:none;">
+  <div class="topo-questao">
+    <span class="numero">Questão 15</span>
+    <span class="dificuldade medio" title="Dificuldade: Médio">Médio</span>
+  </div>
+
+  <p>
+    Pesquisadores da Universidade de Tecnologia de Viena, na Áustria, produziram miniaturas de objetos em impressoras 3D de alta precisão. Ao serem ativadas, tais impressoras lançam feixes de laser sobre um tipo de resina, esculpindo o objeto desejado. O produto final da impressão é uma escultura microscópica de três dimensões, como visto na imagem ampliada.
+  </p>
+
+  <!-- Imagem para a questão -->
+  <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1767729172/0_740161e386c37a53599cfdee5403a1ee_3648890.jpg_h768bc.png" alt="Miniatura de carro de Fórmula 1" style="max-width: 100%; height: auto; margin: 15px 0;">
+
+  <p>
+    A escultura apresentada é uma miniatura de um carro de Fórmula 1, com 100 micrômetros de comprimento. Um micrômetro é a milionésima parte de um metro.<br>
+    Usando notação científica, qual é a representação do comprimento dessa miniatura, em metro?
+  </p>
+
+  <div class="alternativas">
+    <label><input type="radio" name="q15" value="A"> A) 1,0 x 10⁻¹</label>
+    <label><input type="radio" name="q15" value="B"> B) 1,0 x 10⁻³</label>
+    <label><input type="radio" name="q15" value="C"> C) 1,0 x 10⁻⁴</label>
+    <label><input type="radio" name="q15" value="D"> D) 1,0 x 10⁻⁶</label>
+    <label><input type="radio" name="q15" value="E"> E) 1,0 x 10⁻⁷</label>
+  </div>
+
+  <div class="acoes">
+    <button onclick="concluir(15)">Concluí</button>
+    <button onclick="proximaQuestao(15)">Próxima questão</button>
+    <button onclick="questaoAnterior(15)">Questão anterior</button>
+    <button onclick="refazerQuestao(15)">Refazer</button>
+  </div>
+</div>
+
+
+
+
+  <!-- Aqui você pode adicionar mais questões seguindo a estrutura acima -->
+
+  <!-- Modal de finalização -->
+  <div id="modal-final" style="
+    display: none; position: fixed; top:0; left:0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7); justify-content: center; align-items: center; z-index: 9999;
+  ">
+    <div style="
+      background:#fff; padding: 25px 30px; border-radius: 12px; max-width: 400px; width: 90%;
+      text-align: center; box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    ">
+      <h2>Parabéns! Você concluiu a lista.</h2>
+      <p id="resultado-dificuldades" style="font-size: 16px; margin: 20px 0;"></p>
+      <button onclick="fecharModal()" style="
+        background:#6c5ce7; color:#fff; border:none; padding: 10px 20px; font-size: 14px;
+        cursor: pointer; border-radius: 6px;"
+      >Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    const total = 15;
+let concluidas = 0;
+
+// Gabaritos definidos por questão (complete conforme o necessário)
+const gabaritos = {
+  1: 'D',
+  2: 'B',
+  3: 'D',
+  4: 'E',
+  5: 'D',
+  6: 'C',
+  7: 'B',
+  8: 'E',
+  9: 'D',
+  10: 'D',
+  11: 'E',
+  12: 'C',
+  13: 'D',
+  14: 'D',
+  15: 'C'
+};
+
+function criarListaQuestoes() {
+  const lista = document.getElementById('lista-questoes');
+  lista.innerHTML = '';
+  for (let i = 1; i <= total; i++) {
+    const btn = document.createElement('button');
+    btn.classList.add('quest-link');
+    btn.textContent = i;
+    btn.title = `Ir para a Questão ${i}`;
+    btn.onclick = function () {
+      abrirQuestao(i);
+    };
+    lista.appendChild(btn);
+  }
+}
+
+// Mostrar só uma questão por vez
+function abrirQuestao(id) {
+  document.querySelectorAll('.questao').forEach(q => {
+    q.style.display = q.dataset.id == id ? 'block' : 'none';
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function atualizar() {
+  document.getElementById('contador').innerText = concluidas;
+  document.getElementById('progress').style.width = (concluidas / total * 100) + '%';
+  localStorage.setItem('rp_prog_1', concluidas);
+}
+
+// Função para salvar o estado das respostas no localStorage
+function salvarEstadoResposta(id, resposta) {
+  const respostasSalvas = JSON.parse(localStorage.getItem('respostas')) || {};
+  respostasSalvas[id] = resposta;
+  localStorage.setItem('respostas', JSON.stringify(respostasSalvas));
+}
+
+function concluir(id) {
+  const questao = document.getElementById('questao-' + id);
+  const respostaSelecionada = questao.querySelector('input[type="radio"]:checked');
+
+  if (!respostaSelecionada) {
+    alert('Por favor, selecione uma alternativa antes de concluir.');
+    return;
+  }
+
+  const correta = gabaritos[id];
+  if (!correta) {
+    alert('Gabarito não definido para esta questão.');
+    return;
+  }
+
+  // Verifica se a questão já foi concluída para não contar duas vezes
+  const respostasSalvas = JSON.parse(localStorage.getItem('respostas')) || {};
+  if (!respostasSalvas.hasOwnProperty(id)) {
+    concluidas++;
+  }
+  atualizar();
+
+  salvarEstadoResposta(id, respostaSelecionada.value);
+
+  const radios = questao.querySelectorAll('input[type="radio"]');
+  radios.forEach(radio => {
+    radio.disabled = true;
+    const label = radio.parentElement;
+    if (radio.value === correta) {
+      label.style.backgroundColor = '#55efc4'; // verde para correta
+    }
+    if (radio.checked && radio.value !== correta) {
+      label.style.backgroundColor = '#ff7675'; // vermelho para errada
+    }
+  });
+
+  if (concluidas === total) {
+    mostrarModalResultados();
+  }
+}
+
+function restaurarEstado() {
+  const respostasSalvas = JSON.parse(localStorage.getItem('respostas')) || {};
+  concluidas = 0;
+
+  for (let id = 1; id <= total; id++) {
+    const questao = document.getElementById('questao-' + id);
+    if (!questao) continue;
+
+    const respostas = questao.querySelectorAll('input[type="radio"]');
+    const respostaSalva = respostasSalvas[id];
+
+    if (respostaSalva) {
+      concluidas++;
+      respostas.forEach(radio => {
+        const label = radio.parentElement;
+
+        radio.checked = radio.value === respostaSalva;
+        radio.disabled = true;
+
+        // Coloração
+        if (radio.value === gabaritos[id]) {
+          label.style.backgroundColor = '#55efc4'; // verde para correta
+        }
+        if (radio.checked && radio.value !== gabaritos[id]) {
+          label.style.backgroundColor = '#ff7675'; // vermelho para errada
+        }
+      });
+    } else {
+      // Se não tiver resposta salva, garante que fique habilitado e limpo
+      respostas.forEach(radio => {
+        radio.checked = false;
+        radio.disabled = false;
+        radio.parentElement.style.backgroundColor = '';
+      });
+    }
+  }
+  atualizar();
+}
+
+function proximaQuestao(idAtual) {
+  const proximoId = idAtual + 1;
+  if (proximoId <= total && document.getElementById('questao-' + proximoId)) {
+    abrirQuestao(proximoId);
+  }
+}
+
+function questaoAnterior(idAtual) {
+  const anteriorId = idAtual - 1;
+  if (anteriorId >= 1 && document.getElementById('questao-' + anteriorId)) {
+    abrirQuestao(anteriorId);
+  }
+}
+
+function refazerQuestao(id) {
+  const questao = document.getElementById('questao-' + id);
+  const radios = questao.querySelectorAll('input[type="radio"]');
+  radios.forEach(radio => {
+    radio.disabled = false;
+    radio.checked = false;
+    radio.parentElement.style.backgroundColor = '';
+  });
+
+  // Remove a resposta salva dessa questão
+  const respostasSalvas = JSON.parse(localStorage.getItem('respostas')) || {};
+  if (respostasSalvas.hasOwnProperty(id)) {
+    delete respostasSalvas[id];
+    localStorage.setItem('respostas', JSON.stringify(respostasSalvas));
+    concluidas--;
+    if (concluidas < 0) concluidas = 0;
+  }
+  atualizar();
+}
+
+function mostrarModalResultados() {
+  const resultadoElem = document.getElementById('resultado-dificuldades');
+  resultadoElem.innerHTML = `Você concluiu ${concluidas} questão(s). Parabéns!`;
+  document.getElementById('modal-final').style.display = 'flex';
+
+  confetti({
+    particleCount: 150,
+    spread: 70,
+    origin: { y: 0.6 }
+  });
+}
+
+function fecharModal() {
+  document.getElementById('modal-final').style.display = 'none';
+}
+
+window.onload = () => {
+  criarListaQuestoes();
+  restaurarEstado();
+  abrirQuestao(1);
+};
+
+document.getElementById('btn-todas-questoes').onclick = () => {
+  const lista = document.getElementById('lista-questoes');
+  lista.style.display = lista.style.display === 'block' ? 'none' : 'block';
+};
+
+  </script>
+
+</body>
+
+</html>
